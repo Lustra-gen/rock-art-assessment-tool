@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Комплексная оценка актуализации наскального искусства</title>
+    <link rel="stylesheet" href="./styles.css?v=minimalist-ui" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">Инструмент самооценки музея</p>
+          <h1>Комплексная карта оценки актуализации наскального искусства</h1>
+        </div>
+        <div class="topbar-actions">
+          <button class="icon-button" id="printBtn" type="button" title="Печать отчета">Печать</button>
+          <button class="icon-button" id="exportBtn" type="button" title="Экспорт JSON">Экспорт</button>
+          <button class="icon-button danger" id="resetBtn" type="button" title="Очистить форму">Сброс</button>
+        </div>
+      </header>
+
+      <main class="workspace">
+        <aside class="sidebar">
+          <section class="panel visual-panel">
+            <img src="./assets/rock-panel.png" alt="Стилизованная каменная плоскость с мотивами наскального искусства" />
+            <div>
+              <h2>Профиль оценки</h2>
+              <p>Матрица фиксирует состояние памятника, музейную репрезентацию, КОД, цифровые инструменты, коммуникацию и факторы влияния.</p>
+            </div>
+          </section>
+
+          <section class="panel">
+            <h2>Паспорт объекта</h2>
+            <label>
+              Название памятника
+              <input id="objectName" type="text" placeholder="Например: Томская Писаница" />
+            </label>
+            <label>
+              Музей / учреждение
+              <input id="museumName" type="text" placeholder="Название учреждения" />
+            </label>
+            <div class="grid-2">
+              <label>
+                Тип объекта
+                <select id="objectType">
+                  <option>пещера</option>
+                  <option>скальный массив</option>
+                  <option>отдельная плита</option>
+                  <option>свозной объект</option>
+                  <option>копия / эстампаж</option>
+                  <option>смешанный тип</option>
+                </select>
+              </label>
+              <label>
+                Доступ
+                <select id="accessType">
+                  <option>открыт</option>
+                  <option>ограничен</option>
+                  <option>закрыт</option>
+                  <option>через копию</option>
+                  <option>цифровой доступ</option>
+                  <option>смешанный доступ</option>
+                </select>
+              </label>
+            </div>
+            <label>
+              Краткий комментарий
+              <textarea id="passportComment" rows="4" placeholder="Правовой статус, аудитория, инфраструктура, важные ограничения"></textarea>
+            </label>
+          </section>
+
+          <section class="panel score-panel">
+            <div class="score-ring" aria-label="Итоговая оценка">
+              <span id="overallScore">0.0</span>
+              <small>из 4</small>
+            </div>
+            <div>
+              <h2 id="profileTitle">Профиль не сформирован</h2>
+              <p id="profileText">Заполните блоки оценки, чтобы получить профиль актуализации и приоритетные рекомендации.</p>
+            </div>
+          </section>
+
+          <section class="panel">
+            <h2>Шкала</h2>
+            <ol class="scale-list">
+              <li><b>0</b> – направление отсутствует</li>
+              <li><b>1</b> – есть отдельные элементы</li>
+              <li><b>2</b> – применяется несистемно</li>
+              <li><b>3</b> – устойчиво встроено в работу музея</li>
+              <li><b>4</b> – развито и может быть модельным</li>
+            </ol>
+          </section>
+        </aside>
+
+        <section class="content">
+          <nav class="tabs" aria-label="Разделы анкеты">
+            <button class="tab active" data-tab="assessment" type="button">Матрица</button>
+            <button class="tab" data-tab="factors" type="button">Факторы</button>
+            <button class="tab" data-tab="recommendations" type="button">Рекомендации</button>
+            <button class="tab" data-tab="report" type="button">Отчет</button>
+          </nav>
+
+          <section class="tab-panel active" id="assessment">
+            <div class="section-heading">
+              <div>
+                <p class="eyebrow">Основная оценка</p>
+                <h2>Блоки актуализации</h2>
+              </div>
+              <p>Оценка строится по принципу UNESCO-подобной матрицы: сначала фиксируются атрибуты и состояние, затем формы музейной работы и управленческие риски.</p>
+            </div>
+            <div id="criteriaList" class="criteria-list"></div>
+          </section>
+
+          <section class="tab-panel" id="factors">
+            <div class="section-heading">
+              <div>
+                <p class="eyebrow">Факторы влияния</p>
+                <h2>Что помогает или мешает актуализации</h2>
+              </div>
+              <p>Для каждого фактора указывается актуальность, характер влияния, источник, динамика и комментарий.</p>
+            </div>
+            <div class="factor-table-wrap">
+              <table class="factor-table">
+                <thead>
+                  <tr>
+                    <th>Фактор</th>
+                    <th>Актуален</th>
+                    <th>Влияние</th>
+                    <th>Характер</th>
+                    <th>Источник</th>
+                    <th>Динамика</th>
+                    <th>Комментарий</th>
+                  </tr>
+                </thead>
+                <tbody id="factorRows"></tbody>
+              </table>
+            </div>
+          </section>
+
+          <section class="tab-panel" id="recommendations">
+            <div class="section-heading">
+              <div>
+                <p class="eyebrow">Автоматическая интерпретация</p>
+                <h2>Приоритеты совершенствования</h2>
+              </div>
+              <p>Список собирается из блоков с низкой оценкой и факторов с отрицательным влиянием.</p>
+            </div>
+            <div id="recommendationList" class="recommendation-list"></div>
+          </section>
+
+          <section class="tab-panel" id="report">
+            <div class="section-heading">
+              <div>
+                <p class="eyebrow">Сводка</p>
+                <h2>Текстовый отчет</h2>
+              </div>
+              <p>Этот блок можно распечатать или использовать как основу для приложения к параграфу.</p>
+            </div>
+            <article id="reportText" class="report-box"></article>
+          </section>
+        </section>
+      </main>
+    </div>
+
+    <script src="./app.js?v=reflects-wording"></script>
+  </body>
+</html>
