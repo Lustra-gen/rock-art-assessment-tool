@@ -58,22 +58,22 @@ button {
   display: flex;
   align-items: flex-end;
   justify-content: space-between;
-  gap: 32px;
-  padding: 28px clamp(20px, 4vw, 48px) 22px;
+  gap: 20px;
+  padding: 12px clamp(20px, 4vw, 48px) 10px;
   border-bottom: 1px solid var(--line);
   background: rgba(251, 251, 250, 0.92);
   backdrop-filter: blur(14px);
 }
 
 .topbar h1 {
-  max-width: 980px;
-  margin: 6px 0 0;
+  max-width: 1480px;
+  margin: 3px 0 0;
   color: var(--ink-strong);
   font-family: "Newsreader", "Instrument Serif", Georgia, serif;
-  font-size: clamp(32px, 4vw, 58px);
+  font-size: clamp(28px, 2.4vw, 38px);
   font-weight: 650;
-  line-height: 1.02;
-  letter-spacing: -0.035em;
+  line-height: 1.04;
+  letter-spacing: 0;
 }
 
 .eyebrow {
@@ -624,6 +624,7 @@ textarea:focus {
 
   .topbar {
     align-items: stretch;
+    gap: 16px;
   }
 
   .workspace {
@@ -632,8 +633,58 @@ textarea:focus {
 }
 
 @media (max-width: 640px) {
+  .topbar {
+    position: static;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
+    padding: 10px 12px 8px;
+  }
+
+  .topbar h1 {
+    max-width: 100%;
+    margin-top: 2px;
+    font-size: 20px;
+    line-height: 1;
+  }
+
+  .eyebrow {
+    font-size: 9px;
+    letter-spacing: 0.06em;
+  }
+
   .topbar-actions {
-    justify-content: flex-start;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    justify-content: stretch;
+    gap: 6px;
+  }
+
+  .icon-button {
+    min-height: 30px;
+    padding: 6px 8px;
+    font-size: 12px;
+  }
+
+  .workspace {
+    gap: 10px;
+    padding: 10px 10px 24px;
+  }
+
+  .content {
+    order: 1;
+  }
+
+  .sidebar {
+    order: 2;
+  }
+
+  .panel {
+    padding: 16px;
+  }
+
+  .visual-panel {
+    display: none;
   }
 
   .grid-2,
@@ -643,10 +694,25 @@ textarea:focus {
   }
 
   .tabs {
-    padding: 10px;
+    position: sticky;
+    top: 0;
+    z-index: 12;
+    flex-wrap: nowrap;
+    gap: 6px;
+    padding: 8px;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .tabs::-webkit-scrollbar {
+    display: none;
   }
 
   .tab {
+    flex: 0 0 auto;
+    min-height: 32px;
+    padding: 7px 10px;
+    font-size: 12px;
     white-space: nowrap;
   }
 }
